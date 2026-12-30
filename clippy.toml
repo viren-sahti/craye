@@ -1,0 +1,4 @@
+too-many-arguments-threshold = 10
+type-complexity-threshold = 300
+cognitive-complexity-threshold = 40
+doc-valid-idents = ["Craye", "XDG", "Lua"]

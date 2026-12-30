@@ -1,0 +1,57 @@
+[package]
+name = "craye"
+version = "0.1.0"
+edition = "2021"
+description = "A modern terminal text editor"
+license = "MIT"
+rust-version = "1.74"
+publish = false
+
+[dependencies]
+crossterm = { version = "0.27", features = ["bracketed-paste"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+rand = "0.8"
+mlua = { version = "0.9", features = ["lua54", "vendored"] }
+unicode-width = "0.1"
+
+[lib]
+name = "craye"
+path = "src/lib.rs"
+
+[[bin]]
+name = "craye"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3
+
+[lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+too_many_lines = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+uninlined_format_args = "allow"
+map_unwrap_or = "allow"
+redundant_closure_for_method_calls = "allow"
+assigning_clones = "allow"
+bool_to_int_with_if = "allow"
+struct_excessive_bools = "allow"
+unnecessary_wraps = "allow"

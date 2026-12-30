@@ -1,0 +1,5 @@
+[alias]
+lint = "clippy --all-targets --all-features -- -D warnings"
+lint-pedantic = "clippy --all-targets --all-features -- -W clippy::pedantic -D warnings"
+fmt-check = "fmt --all -- --check"
+check-all = "check --all-targets --all-features"
