@@ -32,6 +32,7 @@ impl Search {
     ) -> Result<()> {
         self.case_sensitive = case_sensitive;
         self.smart_case = smart_case;
+
         if pattern.is_empty() {
             self.pattern = None;
             self.regex = None;
@@ -39,18 +40,19 @@ impl Search {
             self.current_version = None;
             return Ok(());
         }
+
         let effective_case = if case_sensitive {
             true
-        } else if smart_case {
-            pattern.chars().any(|c| c.is_uppercase())
         } else {
-            false
+            smart_case && pattern.chars().any(|c| c.is_uppercase())
         };
+
         let re = RegexBuilder::new(pattern)
             .case_insensitive(!effective_case)
             .multi_line(false)
             .build()
             .map_err(|e| Error::Message(format!("invalid regex: {}", e)))?;
+
         self.pattern = Some(pattern.to_string());
         self.regex = Some(re);
         self.current = None;
@@ -106,6 +108,7 @@ impl Search {
         let Some(re) = &self.regex else {
             return Vec::new();
         };
+
         re.find_iter(line)
             .filter(|m| m.start() < m.end())
             .map(|m| (m.start(), m.end()))
@@ -115,14 +118,17 @@ impl Search {
     pub fn find_next(&mut self, buffer: &Buffer, cx: usize, cy: usize) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let num_lines = buffer.num_lines();
+
         if num_lines == 0 {
             return None;
         }
+
         let cy = cy.min(num_lines - 1);
         let version = buffer.version;
 
         if let Some(line) = buffer.line(cy) {
             let start = (cx + 1).min(line.len());
+
             if start <= line.len() {
                 for m in re.find_iter(&line[start..]) {
                     if m.start() < m.end() {
@@ -145,27 +151,33 @@ impl Search {
                 }
             }
         }
+
         None
     }
 
     pub fn find_prev(&mut self, buffer: &Buffer, cx: usize, cy: usize) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let num_lines = buffer.num_lines();
+
         if num_lines == 0 {
             return None;
         }
+
         let cy = cy.min(num_lines - 1);
         let version = buffer.version;
 
         if let Some(line) = buffer.line(cy) {
             let end = cx.min(line.len());
+
             if end > 0 {
                 let mut last: Option<(usize, usize)> = None;
+
                 for m in re.find_iter(&line[..end]) {
                     if m.start() < m.end() && m.end() <= end {
                         last = Some((m.start(), m.end()));
                     }
                 }
+
                 if let Some((s, e)) = last {
                     self.record_current(cy, s, e, version);
                     return Some((s, cy));
@@ -176,23 +188,27 @@ impl Search {
         for y in (0..cy).rev() {
             if let Some(line) = buffer.line(y) {
                 let mut last: Option<(usize, usize)> = None;
+
                 for m in re.find_iter(line) {
                     if m.start() < m.end() {
                         last = Some((m.start(), m.end()));
                     }
                 }
+
                 if let Some((s, e)) = last {
                     self.record_current(y, s, e, version);
                     return Some((s, y));
                 }
             }
         }
+
         None
     }
 
     pub fn find_first(&mut self, buffer: &Buffer) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let version = buffer.version;
+
         for y in 0..buffer.num_lines() {
             if let Some(line) = buffer.line(y) {
                 for m in re.find_iter(line) {
@@ -203,30 +219,37 @@ impl Search {
                 }
             }
         }
+
         None
     }
 
     pub fn find_last(&mut self, buffer: &Buffer) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let num = buffer.num_lines();
+
         if num == 0 {
             return None;
         }
+
         let version = buffer.version;
+
         for y in (0..num).rev() {
             if let Some(line) = buffer.line(y) {
                 let mut last: Option<(usize, usize)> = None;
+
                 for m in re.find_iter(line) {
                     if m.start() < m.end() {
                         last = Some((m.start(), m.end()));
                     }
                 }
+
                 if let Some((s, e)) = last {
                     self.record_current(y, s, e, version);
                     return Some((s, y));
                 }
             }
         }
+
         None
     }
 
@@ -239,6 +262,7 @@ impl Search {
         if let Some(pos) = self.find_next(buffer, cx, cy) {
             return Some(pos);
         }
+
         self.find_first(buffer)
     }
 
@@ -250,14 +274,17 @@ impl Search {
     ) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let num_lines = buffer.num_lines();
+
         if num_lines == 0 {
             return None;
         }
+
         let cy = cy.min(num_lines - 1);
         let version = buffer.version;
 
         if let Some(line) = buffer.line(cy) {
             let start = cx.min(line.len());
+
             for m in re.find_iter(&line[start..]) {
                 if m.start() < m.end() {
                     let s = start + m.start();
@@ -291,6 +318,7 @@ impl Search {
         if let Some(pos) = self.find_prev(buffer, cx, cy) {
             return Some(pos);
         }
+
         self.find_last(buffer)
     }
 
@@ -298,7 +326,9 @@ impl Search {
         let Some(re) = &self.regex else {
             return 0;
         };
+
         let mut count = 0;
+
         for line in &buffer.lines {
             for m in re.find_iter(line) {
                 if m.start() < m.end() {
@@ -306,6 +336,7 @@ impl Search {
                 }
             }
         }
+
         count
     }
 }
