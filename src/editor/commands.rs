@@ -303,14 +303,12 @@ impl Editor {
             return Ok(());
         }
 
-        let (cmd_str, force) = if trimmed.ends_with('!')
-            && !trimmed.contains(' ')
-            && trimmed.len() > 1
-        {
-            (trimmed.trim_end_matches('!'), true)
-        } else {
-            (trimmed, false)
-        };
+        let (cmd_str, force) =
+            if trimmed.ends_with('!') && !trimmed.contains(' ') && trimmed.len() > 1 {
+                (trimmed.trim_end_matches('!'), true)
+            } else {
+                (trimmed, false)
+            };
 
         if let Some(sel) = self.saved_selection.take() {
             self.selection = Some(sel);

@@ -131,7 +131,12 @@ fn load_plugin_with_bom() {
 
     let mut mgr = new_manager();
     let errors = mgr.load_all(std::slice::from_ref(&dir));
-    assert_eq!(errors, Vec::<String>::new(), "unexpected errors: {:?}", errors);
+    assert_eq!(
+        errors,
+        Vec::<String>::new(),
+        "unexpected errors: {:?}",
+        errors
+    );
     assert_eq!(mgr.list_plugins(), vec!["withbom"]);
     assert!(mgr.list_commands().iter().any(|c| c == "noop"));
 
@@ -256,10 +261,7 @@ fn fire_event_runs_registered_handler() {
 
     let actions = mgr.drain_actions();
     assert_eq!(actions.len(), 1);
-    assert_eq!(
-        actions[0],
-        PluginAction::SetStatus("opened foo.rs".into())
-    );
+    assert_eq!(actions[0], PluginAction::SetStatus("opened foo.rs".into()));
 
     let _ = fs::remove_dir_all(&dir);
 }

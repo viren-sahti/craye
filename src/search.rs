@@ -112,12 +112,7 @@ impl Search {
             .collect()
     }
 
-    pub fn find_next(
-        &mut self,
-        buffer: &Buffer,
-        cx: usize,
-        cy: usize,
-    ) -> Option<(usize, usize)> {
+    pub fn find_next(&mut self, buffer: &Buffer, cx: usize, cy: usize) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let num_lines = buffer.num_lines();
         if num_lines == 0 {
@@ -153,12 +148,7 @@ impl Search {
         None
     }
 
-    pub fn find_prev(
-        &mut self,
-        buffer: &Buffer,
-        cx: usize,
-        cy: usize,
-    ) -> Option<(usize, usize)> {
+    pub fn find_prev(&mut self, buffer: &Buffer, cx: usize, cy: usize) -> Option<(usize, usize)> {
         let re = self.regex.as_ref()?.clone();
         let num_lines = buffer.num_lines();
         if num_lines == 0 {

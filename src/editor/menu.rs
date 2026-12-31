@@ -78,8 +78,7 @@ impl Editor {
                     match theme::remove_user_theme(&name) {
                         Ok(true) => {
                             self.menu_items.remove(self.menu_selected);
-                            if self.menu_selected >= self.menu_items.len()
-                                && self.menu_selected > 0
+                            if self.menu_selected >= self.menu_items.len() && self.menu_selected > 0
                             {
                                 self.menu_selected -= 1;
                             }
@@ -243,21 +242,12 @@ impl Editor {
         self.menu_kind = MenuKind::Marks;
         self.menu_items = Vec::new();
         for (c, m) in local {
-            self.menu_items.push(format!(
-                "'{}'  line {} col {}",
-                c,
-                m.line + 1,
-                m.col + 1
-            ));
+            self.menu_items
+                .push(format!("'{}'  line {} col {}", c, m.line + 1, m.col + 1));
         }
         for (c, m) in global {
-            self.menu_items.push(format!(
-                "'{}'  {}:{}:{}",
-                c,
-                m.file,
-                m.line + 1,
-                m.col + 1
-            ));
+            self.menu_items
+                .push(format!("'{}'  {}:{}:{}", c, m.file, m.line + 1, m.col + 1));
         }
         self.menu_selected = 0;
     }
@@ -332,10 +322,7 @@ impl Editor {
         let errs = self.plugins.list_errors();
         if names.is_empty() && errs.is_empty() {
             let dirs = platform::plugin_dirs();
-            let dir_list: Vec<String> = dirs
-                .iter()
-                .map(|p| p.display().to_string())
-                .collect();
+            let dir_list: Vec<String> = dirs.iter().map(|p| p.display().to_string()).collect();
             self.status = format!(
                 "No plugins loaded. Searched: {} — see :plugindir",
                 dir_list.join(", ")
@@ -370,9 +357,7 @@ impl Editor {
                 .ok()
                 .map(|rd| {
                     rd.flatten()
-                        .filter(|e| {
-                            e.path().extension().and_then(|s| s.to_str()) == Some("lua")
-                        })
+                        .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("lua"))
                         .filter_map(|e| e.file_name().to_str().map(String::from))
                         .collect()
                 })

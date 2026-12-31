@@ -73,7 +73,10 @@ fn parse_replace_multiword_replacement() {
 
 #[test]
 fn parse_replace_missing_arg_is_unknown() {
-    assert!(matches!(commands::parse("replace foo"), Command::Unknown(_)));
+    assert!(matches!(
+        commands::parse("replace foo"),
+        Command::Unknown(_)
+    ));
     assert!(matches!(commands::parse("replace"), Command::Unknown(_)));
 }
 
@@ -150,30 +153,48 @@ fn parse_set_tab() {
 fn parse_set_tab_invalid() {
     assert!(matches!(commands::parse("set tab 0"), Command::Unknown(_)));
     assert!(matches!(commands::parse("set tab 17"), Command::Unknown(_)));
-    assert!(matches!(commands::parse("set tab abc"), Command::Unknown(_)));
+    assert!(matches!(
+        commands::parse("set tab abc"),
+        Command::Unknown(_)
+    ));
     assert!(matches!(commands::parse("set tab"), Command::Unknown(_)));
 }
 
 #[test]
 fn parse_set_booleans() {
     assert_eq!(commands::parse("set ai on"), Command::SetAutoIndent(true));
-    assert_eq!(commands::parse("set autoindent off"), Command::SetAutoIndent(false));
+    assert_eq!(
+        commands::parse("set autoindent off"),
+        Command::SetAutoIndent(false)
+    );
     assert_eq!(commands::parse("set ai 1"), Command::SetAutoIndent(true));
     assert_eq!(commands::parse("set ai 0"), Command::SetAutoIndent(false));
     assert_eq!(commands::parse("set ai true"), Command::SetAutoIndent(true));
-    assert_eq!(commands::parse("set ai false"), Command::SetAutoIndent(false));
+    assert_eq!(
+        commands::parse("set ai false"),
+        Command::SetAutoIndent(false)
+    );
 }
 
 #[test]
 fn parse_set_use_tabs() {
-    assert_eq!(commands::parse("set use_tabs on"), Command::SetUseTabs(true));
-    assert_eq!(commands::parse("set expandtab off"), Command::SetUseTabs(false));
+    assert_eq!(
+        commands::parse("set use_tabs on"),
+        Command::SetUseTabs(true)
+    );
+    assert_eq!(
+        commands::parse("set expandtab off"),
+        Command::SetUseTabs(false)
+    );
 }
 
 #[test]
 fn parse_set_smart_indent() {
     assert_eq!(commands::parse("set si on"), Command::SetSmartIndent(true));
-    assert_eq!(commands::parse("set smartindent off"), Command::SetSmartIndent(false));
+    assert_eq!(
+        commands::parse("set smartindent off"),
+        Command::SetSmartIndent(false)
+    );
 }
 
 #[test]
@@ -336,7 +357,10 @@ fn parse_shell_without_args_is_unknown() {
 
 #[test]
 fn parse_cd() {
-    assert_eq!(commands::parse("cd /tmp"), Command::ChangeDir("/tmp".into()));
+    assert_eq!(
+        commands::parse("cd /tmp"),
+        Command::ChangeDir("/tmp".into())
+    );
     assert!(matches!(commands::parse("cd"), Command::Unknown(_)));
 }
 

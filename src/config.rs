@@ -95,8 +95,7 @@ impl Config {
 
     pub fn load_from(path: &std::path::Path) -> Result<Self> {
         let s = std::fs::read_to_string(path)?;
-        serde_json::from_str(&s)
-            .map_err(|e| Error::Message(format!("config parse error: {e}")))
+        serde_json::from_str(&s).map_err(|e| Error::Message(format!("config parse error: {e}")))
     }
 
     pub fn save(&self) -> Result<()> {

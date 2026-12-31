@@ -51,11 +51,7 @@ pub struct Buffer {
 
 pub fn comment_prefix_for(filename: &str) -> &'static str {
     let base = filename.rsplit(['/', '\\']).next().unwrap_or(filename);
-    if base == "Makefile"
-        || base == "makefile"
-        || base == "GNUmakefile"
-        || base == "Dockerfile"
-    {
+    if base == "Makefile" || base == "makefile" || base == "GNUmakefile" || base == "Dockerfile" {
         return "# ";
     }
     let ext = match base.rfind('.') {
@@ -63,11 +59,11 @@ pub fn comment_prefix_for(filename: &str) -> &'static str {
         None => "",
     };
     match ext {
-        ".py" | ".sh" | ".rb" | ".pl" | ".yaml" | ".yml" | ".toml" | ".bash" | ".zsh"
-        | ".fish" | ".mk" | ".cmake" | ".dockerfile" | ".nim" | ".cr" => "# ",
+        ".py" | ".sh" | ".rb" | ".pl" | ".yaml" | ".yml" | ".toml" | ".bash" | ".zsh" | ".fish"
+        | ".mk" | ".cmake" | ".dockerfile" | ".nim" | ".cr" => "# ",
         ".lua" | ".hs" | ".sql" | ".elm" | ".ada" | ".adb" | ".ads" => "-- ",
-        ".lisp" | ".clj" | ".cljs" | ".asm" | ".s" | ".ini" | ".cfg" | ".conf" | ".el"
-        | ".vim" | ".scm" => "; ",
+        ".lisp" | ".clj" | ".cljs" | ".asm" | ".s" | ".ini" | ".cfg" | ".conf" | ".el" | ".vim"
+        | ".scm" => "; ",
         ".erl" | ".hrl" | ".tex" | ".sty" | ".cls" | ".m" | ".mat" | ".pro" => "% ",
         ".f" | ".f90" | ".f95" | ".for" | ".cob" | ".cbl" => "! ",
         _ => "// ",
@@ -96,8 +92,7 @@ pub fn retab_line(line: &str, tab_size: usize, use_tabs: bool) -> String {
     if tab_size == 0 {
         return line.to_string();
     }
-    let indent_len =
-        line.len() - line.trim_start_matches([' ', '\t']).len();
+    let indent_len = line.len() - line.trim_start_matches([' ', '\t']).len();
     let indent = &line[..indent_len];
     let rest = &line[indent_len..];
     let mut col = 0usize;
@@ -571,32 +566,32 @@ impl Buffer {
             split.clone()
         };
 
-        let (indent, new_line_content): (String, String) =
-            if self.smart_indent && self.auto_indent {
-                let trimmed_original = self.lines[y].trim_end();
-                let wants_indent = trimmed_original.ends_with('{')
-                    || trimmed_original.ends_with('[')
-                    || trimmed_original.ends_with('(');
-                let split_trimmed = split_for_display.trim_start();
-                let wants_dedent = split_trimmed.starts_with('}')
-                    || split_trimmed.starts_with(']')
-                    || split_trimmed.starts_with(')');
-                if wants_dedent {
-                    let dedented = dedent_one_level(&base_indent, self.tab_size);
-                    (dedented, split_for_display)
-                } else if wants_indent {
-                    let extra = if self.use_tabs {
-                        "\t".to_string()
-                    } else {
-                        " ".repeat(self.tab_size)
-                    };
-                    (format!("{}{}", base_indent, extra), split_for_display)
+        let (indent, new_line_content): (String, String) = if self.smart_indent && self.auto_indent
+        {
+            let trimmed_original = self.lines[y].trim_end();
+            let wants_indent = trimmed_original.ends_with('{')
+                || trimmed_original.ends_with('[')
+                || trimmed_original.ends_with('(');
+            let split_trimmed = split_for_display.trim_start();
+            let wants_dedent = split_trimmed.starts_with('}')
+                || split_trimmed.starts_with(']')
+                || split_trimmed.starts_with(')');
+            if wants_dedent {
+                let dedented = dedent_one_level(&base_indent, self.tab_size);
+                (dedented, split_for_display)
+            } else if wants_indent {
+                let extra = if self.use_tabs {
+                    "\t".to_string()
                 } else {
-                    (base_indent, split_for_display)
-                }
+                    " ".repeat(self.tab_size)
+                };
+                (format!("{}{}", base_indent, extra), split_for_display)
             } else {
                 (base_indent, split_for_display)
-            };
+            }
+        } else {
+            (base_indent, split_for_display)
+        };
 
         let new_line = format!("{}{}", indent, new_line_content);
         let cursor_col = indent.len();
@@ -705,9 +700,7 @@ impl Buffer {
         let old_block: Vec<String> = (start..=end).map(|i| self.lines[i].clone()).collect();
         let new_block = f(&old_block);
         if new_block.len() != old_block.len() {
-            return Err(Error::Message(
-                "block edit must preserve line count".into(),
-            ));
+            return Err(Error::Message("block edit must preserve line count".into()));
         }
         if new_block == old_block {
             return Ok(cursor);

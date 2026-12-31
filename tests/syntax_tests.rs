@@ -68,7 +68,9 @@ fn unknown_extension_is_plain() {
 #[test]
 fn tokenize_rust_keyword() {
     let spans = syntax::tokenize_line_standalone("fn main() {}", Language::Rust);
-    assert!(spans.iter().any(|s| s.kind == TokenKind::Keyword && s.start == 0));
+    assert!(spans
+        .iter()
+        .any(|s| s.kind == TokenKind::Keyword && s.start == 0));
 }
 
 #[test]
@@ -83,7 +85,10 @@ fn tokenize_rust_comment() {
 #[test]
 fn tokenize_rust_string() {
     let spans = syntax::tokenize_line_standalone(r#"let s = "hello";"#, Language::Rust);
-    let string_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::String).collect();
+    let string_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::String)
+        .collect();
     assert_eq!(string_spans.len(), 1);
     assert_eq!(string_spans[0].start, 8);
     assert_eq!(string_spans[0].end, 15);
@@ -92,7 +97,10 @@ fn tokenize_rust_string() {
 #[test]
 fn tokenize_rust_number() {
     let spans = syntax::tokenize_line_standalone("let x = 42;", Language::Rust);
-    let num_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::Number).collect();
+    let num_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::Number)
+        .collect();
     assert_eq!(num_spans.len(), 1);
     assert_eq!(num_spans[0].start, 8);
     assert_eq!(num_spans[0].end, 10);
@@ -107,7 +115,10 @@ fn tokenize_rust_type() {
 #[test]
 fn rust_lifetime_not_treated_as_string() {
     let spans = syntax::tokenize_line_standalone("fn foo<'a>(x: &'a str) {}", Language::Rust);
-    let string_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::String).collect();
+    let string_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::String)
+        .collect();
     assert_eq!(string_spans, Vec::<&syntax::Span>::new());
     let type_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::Type).collect();
     assert!(type_spans.len() >= 2);
@@ -116,7 +127,10 @@ fn rust_lifetime_not_treated_as_string() {
 #[test]
 fn rust_char_literal_still_string() {
     let spans = syntax::tokenize_line_standalone("let c = 'x';", Language::Rust);
-    let string_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::String).collect();
+    let string_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::String)
+        .collect();
     assert_eq!(string_spans.len(), 1);
 }
 
@@ -160,8 +174,7 @@ fn block_comment_rust_spanning_lines() {
 
 #[test]
 fn block_comment_single_line() {
-    let spans =
-        syntax::tokenize_line_standalone("let x = /* mid */ 42;", Language::Rust);
+    let spans = syntax::tokenize_line_standalone("let x = /* mid */ 42;", Language::Rust);
     assert!(spans.iter().any(|s| s.kind == TokenKind::Comment));
     assert!(spans.iter().any(|s| s.kind == TokenKind::Number));
 }
@@ -193,7 +206,10 @@ fn number_hex() {
 #[test]
 fn number_hex_oct_bin() {
     let spans = syntax::tokenize_line_standalone("0xFF 0b10 0o77", Language::Rust);
-    let num_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::Number).collect();
+    let num_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::Number)
+        .collect();
     assert_eq!(num_spans.len(), 3);
 }
 
@@ -206,7 +222,10 @@ fn number_float() {
 #[test]
 fn number_float_with_exponent() {
     let spans = syntax::tokenize_line_standalone("let x = 3.14e-2;", Language::Rust);
-    let num_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::Number).collect();
+    let num_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::Number)
+        .collect();
     assert_eq!(num_spans.len(), 1);
     assert_eq!(num_spans[0].start, 8);
     assert_eq!(num_spans[0].end, 15);
@@ -215,7 +234,10 @@ fn number_float_with_exponent() {
 #[test]
 fn number_does_not_eat_trailing_letters() {
     let spans = syntax::tokenize_line_standalone("let x = 123abc;", Language::Rust);
-    let num_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::Number).collect();
+    let num_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::Number)
+        .collect();
     assert_eq!(num_spans.len(), 1);
     assert_eq!(num_spans[0].start, 8);
     assert_eq!(num_spans[0].end, 11);
@@ -224,7 +246,10 @@ fn number_does_not_eat_trailing_letters() {
 #[test]
 fn string_with_escaped_quote() {
     let spans = syntax::tokenize_line_standalone(r#"let s = "he\"llo";"#, Language::Rust);
-    let string_spans: Vec<_> = spans.iter().filter(|s| s.kind == TokenKind::String).collect();
+    let string_spans: Vec<_> = spans
+        .iter()
+        .filter(|s| s.kind == TokenKind::String)
+        .collect();
     assert_eq!(string_spans.len(), 1);
 }
 

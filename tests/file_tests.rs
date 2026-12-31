@@ -380,7 +380,7 @@ fn backup_path_format() {
 #[cfg(unix)]
 mod unix {
     use super::*;
-    use std::os::unix::fs::{PermissionsExt, symlink};
+    use std::os::unix::fs::{symlink, PermissionsExt};
     use std::path::Path;
 
     fn mode_of(p: &Path) -> u32 {
@@ -431,7 +431,10 @@ mod unix {
         buf.lines = vec!["new".into()];
         file::save_file(&mut buf, link.to_str().unwrap(), false, LineEnding::Auto).unwrap();
 
-        assert!(fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        assert!(fs::symlink_metadata(&link)
+            .unwrap()
+            .file_type()
+            .is_symlink());
         assert_eq!(fs::read_to_string(&real).unwrap(), "new");
         let _ = fs::remove_dir_all(&dir);
     }
@@ -448,7 +451,10 @@ mod unix {
         buf.lines = vec!["content".into()];
         file::save_file(&mut buf, link.to_str().unwrap(), false, LineEnding::Auto).unwrap();
 
-        assert!(fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        assert!(fs::symlink_metadata(&link)
+            .unwrap()
+            .file_type()
+            .is_symlink());
         assert_eq!(fs::read_to_string(&real).unwrap(), "content");
         let _ = fs::remove_dir_all(&dir);
     }

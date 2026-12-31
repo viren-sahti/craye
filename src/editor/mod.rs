@@ -284,16 +284,9 @@ impl Editor {
                 self.syntax_cache.as_ref().unwrap().3.clone()
             } else {
                 let lang = Language::from_filename(&active_filename);
-                let computed = Rc::new(syntax::tokenize_all(
-                    &self.tabs[active].buffer.lines,
-                    lang,
-                ));
-                self.syntax_cache = Some((
-                    active,
-                    active_version,
-                    active_filename,
-                    computed.clone(),
-                ));
+                let computed = Rc::new(syntax::tokenize_all(&self.tabs[active].buffer.lines, lang));
+                self.syntax_cache =
+                    Some((active, active_version, active_filename, computed.clone()));
                 computed
             }
         } else {

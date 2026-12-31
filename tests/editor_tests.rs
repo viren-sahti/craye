@@ -1102,8 +1102,16 @@ fn fuzz_delete_selection_never_panics() {
             let ey = (r.next() as usize) % n;
             let start_len = ed.tabs[0].buffer.line_len(sy);
             let end_len = ed.tabs[0].buffer.line_len(ey);
-            let sx = if start_len > 0 { (r.next() as usize) % start_len } else { 0 };
-            let ex = if end_len > 0 { (r.next() as usize) % end_len } else { 0 };
+            let sx = if start_len > 0 {
+                (r.next() as usize) % start_len
+            } else {
+                0
+            };
+            let ex = if end_len > 0 {
+                (r.next() as usize) % end_len
+            } else {
+                0
+            };
             let mut sx = sx;
             while sx > 0 && !ed.tabs[0].buffer.line(sy).unwrap().is_char_boundary(sx) {
                 sx -= 1;

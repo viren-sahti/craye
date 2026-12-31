@@ -236,12 +236,10 @@ impl Screen {
 
             if cursor_vrow < rowoff_vrow + margin {
                 let target = cursor_vrow.saturating_sub(margin);
-                cursor.rowoff =
-                    self.rowoff_for_vrow(target, buffer, usable_cols, cursor.cy);
+                cursor.rowoff = self.rowoff_for_vrow(target, buffer, usable_cols, cursor.cy);
             } else if cursor_vrow + margin >= rowoff_vrow + content_height {
                 let target = cursor_vrow + margin + 1 - content_height;
-                cursor.rowoff =
-                    self.rowoff_for_vrow(target, buffer, usable_cols, cursor.cy);
+                cursor.rowoff = self.rowoff_for_vrow(target, buffer, usable_cols, cursor.cy);
             }
             if cursor.cy < cursor.rowoff {
                 cursor.rowoff = cursor.cy;
@@ -544,8 +542,7 @@ impl Screen {
 
             let line = buffer.line(filerow).unwrap_or("");
             let chunk_text = &line[vline.byte_start..vline.byte_end];
-            let start_line_vcol =
-                visual_col_of_byte(line, vline.byte_start, self.tab_size);
+            let start_line_vcol = visual_col_of_byte(line, vline.byte_start, self.tab_size);
             let cells =
                 build_cells_chunk(chunk_text, self.tab_size, vline.byte_start, start_line_vcol);
 
@@ -553,9 +550,8 @@ impl Screen {
                 .and_then(|s| s.get(filerow))
                 .map_or(&[][..], Vec::as_slice);
 
-            let search_matches: Vec<(usize, usize)> = search
-                .map(|s| s.matches_in_line(line))
-                .unwrap_or_default();
+            let search_matches: Vec<(usize, usize)> =
+                search.map(|s| s.matches_in_line(line)).unwrap_or_default();
 
             let coloff = if self.word_wrap { 0 } else { cursor.coloff };
             let colend = coloff + usable_cols;
@@ -957,7 +953,11 @@ fn build_cells_chunk(
             i = end;
             let w = ch.width().unwrap_or(0);
             if w == 0 && !cells.is_empty() {
-                cells.last_mut().unwrap().content.push_str(&line[start..end]);
+                cells
+                    .last_mut()
+                    .unwrap()
+                    .content
+                    .push_str(&line[start..end]);
             } else {
                 cells.push(Cell {
                     content: line[start..end].to_string(),

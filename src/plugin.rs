@@ -45,22 +45,48 @@ impl Default for PluginState {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PluginAction {
     SetStatus(String),
-    Insert { y: usize, x: usize, text: String },
-    Delete { y: usize, x: usize, len: usize },
-    SetCursor { x: usize, y: usize },
+    Insert {
+        y: usize,
+        x: usize,
+        text: String,
+    },
+    Delete {
+        y: usize,
+        x: usize,
+        len: usize,
+    },
+    SetCursor {
+        x: usize,
+        y: usize,
+    },
     Save,
     Quit,
-    SetSelection { sx: usize, sy: usize, ex: usize, ey: usize },
+    SetSelection {
+        sx: usize,
+        sy: usize,
+        ex: usize,
+        ey: usize,
+    },
     ClearSelection,
     SetMode(String),
-    SetRegister { name: Option<char>, text: String },
-    SetMark { name: char, line: usize, col: usize },
+    SetRegister {
+        name: Option<char>,
+        text: String,
+    },
+    SetMark {
+        name: char,
+        line: usize,
+        col: usize,
+    },
     OpenFile(String),
     RunCommand(String),
     CloseTab,
     NextTab,
     PrevTab,
-    SetLine { y: usize, text: String },
+    SetLine {
+        y: usize,
+        text: String,
+    },
 }
 
 pub struct PluginManager {
@@ -288,8 +314,10 @@ impl PluginManager {
                         } else {
                             name.chars().next()
                         };
-                        act.borrow_mut()
-                            .push(PluginAction::SetRegister { name: name_opt, text });
+                        act.borrow_mut().push(PluginAction::SetRegister {
+                            name: name_opt,
+                            text,
+                        });
                         Ok(())
                     })?,
                 )?;
@@ -298,17 +326,15 @@ impl PluginManager {
                 let act = Rc::clone(&actions);
                 api.set(
                     "set_mark",
-                    lua.create_function(
-                        move |_, (name, line, col): (String, usize, usize)| {
-                            let c = match name.chars().next() {
-                                Some(c) if c.is_ascii_alphabetic() => c,
-                                _ => return Ok(()),
-                            };
-                            act.borrow_mut()
-                                .push(PluginAction::SetMark { name: c, line, col });
-                            Ok(())
-                        },
-                    )?,
+                    lua.create_function(move |_, (name, line, col): (String, usize, usize)| {
+                        let c = match name.chars().next() {
+                            Some(c) if c.is_ascii_alphabetic() => c,
+                            _ => return Ok(()),
+                        };
+                        act.borrow_mut()
+                            .push(PluginAction::SetMark { name: c, line, col });
+                        Ok(())
+                    })?,
                 )?;
             }
             {
@@ -576,10 +602,7 @@ impl PluginManager {
         for i in 1..=len {
             if let Ok(f) = handlers.get::<_, Function>(i) {
                 if let Err(e) = f.call::<_, ()>(arg.to_string()) {
-                    log_line(
-                        &self.log_path,
-                        &format!("[error] event '{}': {}", event, e),
-                    );
+                    log_line(&self.log_path, &format!("[error] event '{}': {}", event, e));
                 }
             }
         }
@@ -599,10 +622,9 @@ impl PluginManager {
                     &self.log_path,
                     &format!("[error] command '{}': {}", name, e),
                 );
-                self.actions.borrow_mut().push(PluginAction::SetStatus(format!(
-                    "plugin '{}': {}",
-                    name, e
-                )));
+                self.actions
+                    .borrow_mut()
+                    .push(PluginAction::SetStatus(format!("plugin '{}': {}", name, e)));
                 true
             }
         }

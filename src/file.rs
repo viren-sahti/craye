@@ -144,8 +144,7 @@ fn decode_contents(raw: &[u8]) -> Result<(Bom, String)> {
 fn resolve_symlink_target(path: &Path) -> PathBuf {
     let mut current = path.to_path_buf();
     for _ in 0..40 {
-        let is_link = std::fs::symlink_metadata(&current)
-            .is_ok_and(|m| m.file_type().is_symlink());
+        let is_link = std::fs::symlink_metadata(&current).is_ok_and(|m| m.file_type().is_symlink());
         if !is_link {
             break;
         }
@@ -194,8 +193,8 @@ fn atomic_write(path: &str, data: &[u8], perms_override: Option<Permissions>) ->
         }
     }
 
-    let desired_perms = perms_override
-        .or_else(|| std::fs::metadata(&target).ok().map(|m| m.permissions()));
+    let desired_perms =
+        perms_override.or_else(|| std::fs::metadata(&target).ok().map(|m| m.permissions()));
 
     let mut tmp_os = target.as_os_str().to_os_string();
     tmp_os.push(format!(".craye_tmp_{}", std::process::id()));

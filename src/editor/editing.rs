@@ -312,7 +312,11 @@ impl Editor {
             .map(|(i, line)| {
                 let y = sy + i;
                 let start = if y == sy { sx.min(line.len()) } else { 0 };
-                let end = if y == ey { ex.min(line.len()) } else { line.len() };
+                let end = if y == ey {
+                    ex.min(line.len())
+                } else {
+                    line.len()
+                };
                 let mut result = String::new();
                 result.push_str(&line[..start]);
                 for ch in line[start..end].chars() {
@@ -377,7 +381,8 @@ impl Editor {
         let was_block = self.mode == Mode::VisualBlock;
         if was_block {
             let lines = self.get_block_selection_lines();
-            self.registers.set(reg, Register::Charwise(lines.join("\n")));
+            self.registers
+                .set(reg, Register::Charwise(lines.join("\n")));
         } else if let Some(text) = self.get_selection_text() {
             self.registers.set(reg, Register::Charwise(text));
         }
@@ -483,7 +488,8 @@ impl Editor {
         if self.selection.is_some() {
             if self.mode == Mode::VisualBlock {
                 let lines = self.get_block_selection_lines();
-                self.registers.set(reg, Register::Charwise(lines.join("\n")));
+                self.registers
+                    .set(reg, Register::Charwise(lines.join("\n")));
             } else if let Some(text) = self.get_selection_text() {
                 self.registers.set(reg, Register::Charwise(text));
             } else {
@@ -561,13 +567,16 @@ impl Editor {
                 new_lines.push((*l).to_string());
             }
             new_lines.push(format!("{}{}", lines[lines.len() - 1], after));
-            tab.buffer
-                .lines
-                .splice(cy..=cy, new_lines.iter().cloned());
+            tab.buffer.lines.splice(cy..=cy, new_lines.iter().cloned());
             let new_cy = cy + lines.len() - 1;
             let new_cx = lines[lines.len() - 1].len();
-            tab.buffer
-                .record_block_change(cy, vec![current], new_lines, (cx, cy), (new_cx, new_cy));
+            tab.buffer.record_block_change(
+                cy,
+                vec![current],
+                new_lines,
+                (cx, cy),
+                (new_cx, new_cy),
+            );
             tab.cursor.cy = new_cy;
             tab.cursor.cx = new_cx;
         }

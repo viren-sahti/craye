@@ -91,9 +91,7 @@ impl Registers {
         match name {
             Some('+' | '*') => self.system.clone(),
             Some(c) if c.is_ascii_lowercase() => self.named.get(&c).cloned(),
-            Some(c) if c.is_ascii_uppercase() => {
-                self.named.get(&c.to_ascii_lowercase()).cloned()
-            }
+            Some(c) if c.is_ascii_uppercase() => self.named.get(&c.to_ascii_lowercase()).cloned(),
             Some(_) => None,
             None => self.unnamed.clone(),
         }
@@ -120,11 +118,8 @@ impl Registers {
     }
 
     pub fn list(&self) -> Vec<(char, Register)> {
-        let mut v: Vec<(char, Register)> = self
-            .named
-            .iter()
-            .map(|(k, r)| (*k, r.clone()))
-            .collect();
+        let mut v: Vec<(char, Register)> =
+            self.named.iter().map(|(k, r)| (*k, r.clone())).collect();
         v.sort_by_key(|(c, _)| *c);
         v
     }

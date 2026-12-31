@@ -68,62 +68,118 @@ pub struct Theme {
 
 #[derive(Default, Debug, Serialize, Deserialize)]
 struct RawTheme {
-    #[serde(default)] pub name: Option<String>,
-    #[serde(default)] pub bg: Option<String>,
-    #[serde(default)] pub fg: Option<String>,
-    #[serde(default)] pub current_line_bg: Option<String>,
-    #[serde(default)] pub gutter_bg: Option<String>,
-    #[serde(default)] pub gutter_fg: Option<String>,
-    #[serde(default)] pub gutter_active_fg: Option<String>,
-    #[serde(default)] pub keyword: Option<String>,
-    #[serde(rename = "type", default)] pub type_: Option<String>,
-    #[serde(default)] pub number: Option<String>,
-    #[serde(default)] pub string: Option<String>,
-    #[serde(default)] pub comment: Option<String>,
-    #[serde(default)] pub operator: Option<String>,
-    #[serde(default)] pub function: Option<String>,
-    #[serde(default)] pub constant: Option<String>,
-    #[serde(default)] pub punctuation: Option<String>,
-    #[serde(default)] pub selection_bg: Option<String>,
-    #[serde(default)] pub selection_fg: Option<String>,
-    #[serde(default)] pub block_selection_bg: Option<String>,
-    #[serde(default)] pub block_selection_fg: Option<String>,
-    #[serde(default)] pub bracket_match_bg: Option<String>,
-    #[serde(default)] pub bracket_match_fg: Option<String>,
-    #[serde(default)] pub cursor_fg: Option<String>,
-    #[serde(default)] pub cursor_bg: Option<String>,
-    #[serde(default)] pub status_normal_bg: Option<String>,
-    #[serde(default)] pub status_normal_fg: Option<String>,
-    #[serde(default)] pub status_visual_bg: Option<String>,
-    #[serde(default)] pub status_visual_fg: Option<String>,
-    #[serde(default)] pub status_search_bg: Option<String>,
-    #[serde(default)] pub status_search_fg: Option<String>,
-    #[serde(default)] pub status_command_bg: Option<String>,
-    #[serde(default)] pub status_command_fg: Option<String>,
-    #[serde(default)] pub status_menu_bg: Option<String>,
-    #[serde(default)] pub status_menu_fg: Option<String>,
-    #[serde(default)] pub message_bg: Option<String>,
-    #[serde(default)] pub message_fg: Option<String>,
-    #[serde(default)] pub menu_bg: Option<String>,
-    #[serde(default)] pub menu_fg: Option<String>,
-    #[serde(default)] pub menu_selected_bg: Option<String>,
-    #[serde(default)] pub menu_selected_fg: Option<String>,
-    #[serde(default)] pub menu_border: Option<String>,
-    #[serde(default)] pub search_bg: Option<String>,
-    #[serde(default)] pub search_fg: Option<String>,
-    #[serde(default)] pub search_current_bg: Option<String>,
-    #[serde(default)] pub search_current_fg: Option<String>,
-    #[serde(default)] pub tab_bar_bg: Option<String>,
-    #[serde(default)] pub tab_bar_fg: Option<String>,
-    #[serde(default)] pub tab_active_bg: Option<String>,
-    #[serde(default)] pub tab_active_fg: Option<String>,
-    #[serde(default)] pub tab_modified_fg: Option<String>,
-    #[serde(default)] pub whitespace: Option<String>,
-    #[serde(default)] pub indent_guide: Option<String>,
-    #[serde(default)] pub error: Option<String>,
-    #[serde(default)] pub warning: Option<String>,
-    #[serde(default)] pub info: Option<String>,
-    #[serde(default)] pub hint: Option<String>,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub bg: Option<String>,
+    #[serde(default)]
+    pub fg: Option<String>,
+    #[serde(default)]
+    pub current_line_bg: Option<String>,
+    #[serde(default)]
+    pub gutter_bg: Option<String>,
+    #[serde(default)]
+    pub gutter_fg: Option<String>,
+    #[serde(default)]
+    pub gutter_active_fg: Option<String>,
+    #[serde(default)]
+    pub keyword: Option<String>,
+    #[serde(rename = "type", default)]
+    pub type_: Option<String>,
+    #[serde(default)]
+    pub number: Option<String>,
+    #[serde(default)]
+    pub string: Option<String>,
+    #[serde(default)]
+    pub comment: Option<String>,
+    #[serde(default)]
+    pub operator: Option<String>,
+    #[serde(default)]
+    pub function: Option<String>,
+    #[serde(default)]
+    pub constant: Option<String>,
+    #[serde(default)]
+    pub punctuation: Option<String>,
+    #[serde(default)]
+    pub selection_bg: Option<String>,
+    #[serde(default)]
+    pub selection_fg: Option<String>,
+    #[serde(default)]
+    pub block_selection_bg: Option<String>,
+    #[serde(default)]
+    pub block_selection_fg: Option<String>,
+    #[serde(default)]
+    pub bracket_match_bg: Option<String>,
+    #[serde(default)]
+    pub bracket_match_fg: Option<String>,
+    #[serde(default)]
+    pub cursor_fg: Option<String>,
+    #[serde(default)]
+    pub cursor_bg: Option<String>,
+    #[serde(default)]
+    pub status_normal_bg: Option<String>,
+    #[serde(default)]
+    pub status_normal_fg: Option<String>,
+    #[serde(default)]
+    pub status_visual_bg: Option<String>,
+    #[serde(default)]
+    pub status_visual_fg: Option<String>,
+    #[serde(default)]
+    pub status_search_bg: Option<String>,
+    #[serde(default)]
+    pub status_search_fg: Option<String>,
+    #[serde(default)]
+    pub status_command_bg: Option<String>,
+    #[serde(default)]
+    pub status_command_fg: Option<String>,
+    #[serde(default)]
+    pub status_menu_bg: Option<String>,
+    #[serde(default)]
+    pub status_menu_fg: Option<String>,
+    #[serde(default)]
+    pub message_bg: Option<String>,
+    #[serde(default)]
+    pub message_fg: Option<String>,
+    #[serde(default)]
+    pub menu_bg: Option<String>,
+    #[serde(default)]
+    pub menu_fg: Option<String>,
+    #[serde(default)]
+    pub menu_selected_bg: Option<String>,
+    #[serde(default)]
+    pub menu_selected_fg: Option<String>,
+    #[serde(default)]
+    pub menu_border: Option<String>,
+    #[serde(default)]
+    pub search_bg: Option<String>,
+    #[serde(default)]
+    pub search_fg: Option<String>,
+    #[serde(default)]
+    pub search_current_bg: Option<String>,
+    #[serde(default)]
+    pub search_current_fg: Option<String>,
+    #[serde(default)]
+    pub tab_bar_bg: Option<String>,
+    #[serde(default)]
+    pub tab_bar_fg: Option<String>,
+    #[serde(default)]
+    pub tab_active_bg: Option<String>,
+    #[serde(default)]
+    pub tab_active_fg: Option<String>,
+    #[serde(default)]
+    pub tab_modified_fg: Option<String>,
+    #[serde(default)]
+    pub whitespace: Option<String>,
+    #[serde(default)]
+    pub indent_guide: Option<String>,
+    #[serde(default)]
+    pub error: Option<String>,
+    #[serde(default)]
+    pub warning: Option<String>,
+    #[serde(default)]
+    pub info: Option<String>,
+    #[serde(default)]
+    pub hint: Option<String>,
 }
 
 fn norm(s: &str) -> String {
@@ -1331,10 +1387,7 @@ fn builtin_theme(name: &str) -> Option<Theme> {
 }
 
 pub fn list_all() -> Vec<String> {
-    let mut names: Vec<String> = builtin_names()
-        .iter()
-        .map(|s| (*s).to_string())
-        .collect();
+    let mut names: Vec<String> = builtin_names().iter().map(|s| (*s).to_string()).collect();
     for dir in platform::theme_dirs() {
         if let Ok(entries) = std::fs::read_dir(&dir) {
             for e in entries.flatten() {

@@ -80,8 +80,13 @@ impl Editor {
                             let cx = tab.cursor.cx;
                             let cy = tab.cursor.cy;
                             tab.buffer.lines[y] = text.clone();
-                            tab.buffer
-                                .record_block_change(y, vec![old], vec![text], (cx, cy), (cx, cy));
+                            tab.buffer.record_block_change(
+                                y,
+                                vec![old],
+                                vec![text],
+                                (cx, cy),
+                                (cx, cy),
+                            );
                         }
                     }
                 }
